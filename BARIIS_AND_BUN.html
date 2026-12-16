@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BARIIS & BUN | Restaurant</title>
+<style>
+:root {
+  --dark:#171a18;
+  --green:#243c30;
+  --gold:#d6a64f;
+  --cream:#f8f5ed;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:var(--cream);color:var(--dark)}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+header{
+  background:var(--dark);color:white;padding:18px 7%;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:10
+}
+.logo{font-size:23px;font-weight:900;color:var(--gold)}
+nav{display:flex;gap:25px;align-items:center}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+.cart-btn,.primary{
+  background:var(--gold);border:0;border-radius:7px;
+  padding:12px 18px;font-weight:bold;color:#171a18
+}
+.hero{
+  min-height:520px;padding:90px 8%;
+  display:flex;align-items:center;color:white;
+  background:linear-gradient(90deg,rgba(0,0,0,.86),rgba(0,0,0,.25)),
+  url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600') center/cover
+}
+.hero-content{max-width:570px}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:13px}
+.hero h1{font-size:clamp(42px,7vw,76px);margin:18px 0;line-height:1.05}
+.hero p{line-height:1.8;color:#eee;margin-bottom:25px}
+section{padding:75px 7%}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head small{color:#a87925;letter-spacing:3px}
+.section-head h2{font-size:35px;margin-top:10px}
+.about{
+  background:var(--green);color:white;text-align:center;
+  padding:55px 12%;line-height:1.9
+}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:25px 0}
+.filter{
+  padding:10px 18px;border:1px solid #d5cbb7;
+  border-radius:30px;background:white
+}
+.filter.active{background:var(--green);color:white}
+.search{display:block;width:min(450px,100%);margin:0 auto 30px;padding:13px;border:1px solid #ddd;border-radius:8px}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:23px}
+.food-card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 5px 20px #0000000b}
+.food-card img{width:100%;height:185px;object-fit:cover}
+.food-info{padding:18px}
+.food-info h3{margin-bottom:8px}
+.food-info p{color:#777;font-size:13px;line-height:1.6;min-height:40px}
+.food-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:17px}
+.price{font-weight:bold;color:#9b7027;font-size:18px}
+.add{background:var(--green);color:white;border:0;border-radius:6px;padding:10px 13px}
+.add:hover{background:var(--gold);color:#171a18}
+.cart-section{background:#eee9dc}
+.cart-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:25px}
+.panel{background:white;border-radius:12px;padding:23px}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #eee}
+.qty button{padding:4px 9px;border:1px solid #ddd;background:white;border-radius:4px}
+.total{font-size:22px;font-weight:bold;margin:20px 0}
+form{display:grid;gap:12px}
+form input,form textarea{
+  width:100%;padding:13px;border:1px solid #ddd;border-radius:7px
+}
+form textarea{min-height:80px}
+.order-actions{display:grid;gap:10px}
+.whatsapp{background:#168b50;color:white;border:0;border-radius:7px;padding:14px;font-weight:bold}
+.secondary{background:var(--green);color:white;border:0;border-radius:7px;padding:14px;font-weight:bold}
+.notice{font-size:12px;color:#777;line-height:1.6}
+footer{background:var(--dark);color:white;text-align:center;padding:35px 15px;line-height:2}
+footer span{color:var(--gold)}
+#message{margin-top:15px;color:var(--green);font-weight:bold}
+@media(max-width:700px){
+ header{padding:15px 5%}
+ nav{gap:10px}
+ nav a{font-size:12px}
+ nav a:nth-child(2),nav a:nth-child(3){display:none}
+ .hero{min-height:450px;padding:65px 7%}
+ section{padding:55px 5%}
+ .cart-layout{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">BARIIS & BUN.</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <button class="cart-btn" onclick="document.querySelector('#cart').scrollIntoView()">Cart (<span id="cart-count">0</span>)</button>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">SOO DHAWOOW</div>
+  <h1>Cunto Macaan,<br>Farxad Dhab ah.</h1>
+  <p>Ku raaxayso cunto cusub oo si kalgacal leh loo diyaariyey. Dhadhanka aad jeceshahay wuxuu ka bilaabmaa BARIIS & BUN.</p>
+  <a href="#menu"><button class="primary">Dalbo Hadda →</button></a>
+ </div>
+</div>
+
+<section id="menu">
+ <div class="section-head">
+  <small>DHADHAMO AAD JECLAYSAN DOONTO</small>
+  <h2>Menu-ga Cuntada</h2>
+ </div>
+ <input class="search" id="search" placeholder="Raadi cunto..." oninput="renderMenu()">
+ <div class="filters" id="filters"></div>
+ <div class="menu-grid" id="menu-grid"></div>
+</section>
+
+<div class="about" id="about">
+ <div class="eyebrow">SHEEKADA MAQAAYADDA</div>
+ <h2 style="font-size:32px;margin:12px">Ku soo dhawoow BARIIS & BUN</h2>
+ <p>Waxaan aaminsanahay in cunto wanaagsan ay dadka isu keento. Waxaan kuu diyaarinay cuntooyin dhadhan leh, adeeg wanaagsan iyo jawi qurux badan. Dalbo cuntadaada maanta!</p>
+</div>
+
+<section class="cart-section" id="cart">
+ <div class="section-head">
+  <small>DALABKAAGA</small>
+  <h2>Shopping Cart & Checkout</h2>
+ </div>
+ <div class="cart-layout">
+  <div class="panel">
+   <h3>Cuntooyinka aad dooratay</h3>
+   <div id="cart-items"><p style="padding:20px 0;color:#777">Weli wax cunto ah ma dooran.</p></div>
+   <div class="total">Wadarta: $<span id="total">0.00</span></div>
+  </div>
+  <div class="panel">
+   <h3 style="margin-bottom:18px">Macluumaadka Dalabka</h3>
+   <form id="checkout">
+    <input id="customer" placeholder="Magacaaga oo buuxa" required>
+    <input id="phone" type="tel" placeholder="Telefoonkaaga" required>
+    <textarea id="address" placeholder="Cinwaanka laguu keenayo" required></textarea>
+    <textarea id="notes" placeholder="Faahfaahin dheeraad ah (ikhtiyaari)"></textarea>
+    <div class="order-actions">
+     <button type="submit" class="secondary">Dalabka ku dhammee Website-ka</button>
+     <button type="button" class="whatsapp" onclick="sendWhatsApp()">Dalabka u dir WhatsApp</button>
+    </div>
+   </form>
+   <p class="notice" style="margin-top:14px">
+    Dalabka website-ka waxaa lagu xaqiijinayaa boggan. WhatsApp-na wuxuu dalabka u dirayaa lambarka maqaayadda. Ku beddel lambarka WhatsApp-ka qaybta CONFIG ee JavaScript.
+   </p>
+   <div id="message"></div>
+  </div>
+ </div>
+</section>
+
+<section id="contact" style="text-align:center">
+ <div class="section-head">
+  <small>NALA SOO XIRIIR</small>
+  <h2>Waxaan kuu joognaa</h2>
+ </div>
+ <p>📍 Mogadishu, Somalia</p>
+ <p style="margin:12px">📞 Telefoon: Geli lambarka maqaayadda</p>
+ <p>🕒 Maalin kasta: 8:00 AM – 11:00 PM</p>
+</section>
+
+<footer>
+ <div class="logo">BARIIS & BUN.</div>
+ <p>Dhadhan, tayo iyo adeeg wanaagsan.</p>
+ <p>© 2026 BARIIS & BUN. All rights reserved.</p>
+ <span>Made with ❤️</span>
+</footer>
+
+<script>
+// ===== CONFIG: HALKAN KU BEDDEL LAMBARKA =====
+const WHATSAPP_NUMBER = "25261XXXXXXX"; // Geli lambarkaaga, 252 ku bilow, + ha isticmaalin.
+
+// Qiimaha cuntada waa tusaale, waad beddeli kartaa.
+const foods = [
+ {id:1,name:"Bariis & Hilib",cat:"Somali",price:6,image:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600",desc:"Bariis udgoon iyo hilib macaan."},
+ {id:2,name:"Bariis & Chicken",cat:"Somali",price:5,image:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600",desc:"Bariis iyo digaag la dubay."},
+ {id:3,name:"Baasto Soomaaliyeed",cat:"Somali",price:5,image:"https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600",desc:"Baasto leh suugo gaar ah."},
+ {id:4,name:"Canjeero & Suqaar",cat:"Somali",price:4,image:"https://images.unsplash.com/photo-1547592180-85f173990554?w=600",desc:"Canjeero jilicsan iyo suqaar."},
+ {id:5,name:"Beef Burger",cat:"Fast Food",price:5,image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600",desc:"Burger hilib lo'aad iyo cheese."},
+ {id:6,name:"Chicken Burger",cat:"Fast Food",price:4.5,image:"https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=600",desc:"Digaag crispy ah iyo salad."},
+ {id:7,name:"Pizza",cat:"Fast Food",price:8,image:"https://images.unsplash.com/photo- pizza-123",desc:"Pizza cheese iyo toppings."},
+ {id:8,name:"French Fries",cat:"Fast Food",price:2,image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600",desc:"Baradho shiilan oo crispy ah."},
+ {id:9,name:"Fresh Juice",cat:"Drinks",price:2,image:"https://images.unsplash.com/photo- juice-456",desc:"Casiir cusub oo macaan."},
+ {id:10,name:"Mango Smoothie",cat:"Drinks",price:3,image:"https://images.unsplash.com/photo-1505252585461-04db1eb84625?w=600",desc:"Cabitaan cambe cusub."},
+ {id:11,name:"Cappuccino",cat:"Drinks",price:2.5,image:"https://images.unsplash.com/photo-1534778101976-62847782c213?w=600",desc:"Qaxwo kulul oo macaan."},
+ {id:12,name:"Chocolate Cake",cat:"Dessert",price:3,image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600",desc:"Keeg shukulaato leh."}
+];
+
+let cart = [];
+let category = "All";
+const categories = ["All","Somali","Fast Food","Drinks","Dessert"];
+
+function renderFilters(){
+ document.getElementById("filters").innerHTML=categories.map(c=>
+ `<button class="filter ${category===c?'active':''}" onclick="setCategory('${c}')">${c}</button>`
+ ).join("");
+}
+function setCategory(c){category=c;renderFilters();renderMenu()}
+function renderMenu(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const items=foods.filter(f=>(category==="All"||f.cat===category)&&f.name.toLowerCase().includes(q));
+ document.getElementById("menu-grid").innerHTML=items.map(f=>`
+ <article class="food-card">
+ <img src="${f.image}" alt="${f.name}" onerror="this.src='https://placehold.co/600x400?text=Food'">
+ <div class="food-info">
+ <h3>${f.name}</h3><p>${f.desc}</p>
+ <div class="food-bottom">
+ <span class="price">$${f.price.toFixed(2)}</span>
+ <button class="add" onclick="addToCart(${f.id})">+ Add</button>
+ </div></div></article>`).join("") || "<p>Cunto lama helin.</p>";
+}
+function addToCart(id){
+ const item=cart.find(x=>x.id===id);
+ if(item)item.qty++;
+ else cart.push({id,qty:1});
+ renderCart();
+}
+function changeQty(id,amount){
+ const item=cart.find(x=>x.id===id);
+ if(!item)return;
+ item.qty+=amount;
+ if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+ renderCart();
+}
+function totalPrice(){
+ return cart.reduce((sum,item)=>{
+ const food=foods.find(f=>f.id===item.id);
+ return sum+food.price*item.qty;
+ },0);
+}
+function renderCart(){
+ const box=document.getElementById("cart-items");
+ document.getElementById("cart-count").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ if(!cart.length)box.innerHTML='<p style="padding:20px 0;color:#777">Weli wax cunto ah ma dooran.</p>';
+ else box.innerHTML=cart.map(item=>{
+ const f=foods.find(x=>x.id===item.id);
+ return `<div class="cart-item">
+ <div><b>${f.name}</b><br><small>$${f.price.toFixed(2)} × ${item.qty}</small></div>
+ <div class="qty">
+ <button onclick="changeQty(${f.id},-1)">−</button>
+ ${item.qty}
+ <button onclick="changeQty(${f.id},1)">+</button>
+ </div></div>`;
+ }).join("");
+ document.getElementById("total").textContent=totalPrice().toFixed(2);
+}
+function getOrder(){
+ if(!cart.length){alert("Fadlan marka hore dooro cunto.");return null}
+ const name=document.getElementById("customer").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const address=document.getElementById("address").value.trim();
+ const notes=document.getElementById("notes").value.trim();
+ if(!name||!phone||!address){
+  alert("Fadlan buuxi magaca, telefoonka iyo cinwaanka.");
+  return null;
+ }
+ const lines=cart.map(item=>{
+ const f=foods.find(x=>x.id===item.id);
+ return `- ${f.name} x ${item.qty} = $${(f.price*item.qty).toFixed(2)}`;
+ }).join("\n");
+ return {name,phone,address,notes,lines,total:totalPrice().toFixed(2)};
+}
+function sendWhatsApp(){
+ const o=getOrder();if(!o)return;
+ if(WHATSAPP_NUMBER.includes("X")){
+  alert("Fadlan geli lambarka WhatsApp-ka maqaayadda qaybta CONFIG.");
+  return;
+ }
+ const message=`BARIIS & BUN - DALAB CUSUB\n\nMagac: ${o.name}\nTelefoon: ${o.phone}\nCinwaan: ${o.address}\n\nCuntooyinka:\n${o.lines}\n\nWadarta: $${o.total}\nFaahfaahin: ${o.notes||"Ma jirto"}`;
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,"_blank");
+}
+document.getElementById("checkout").addEventListener("submit",e=>{
+ e.preventDefault();
+ const o=getOrder();if(!o)return;
+ const receipt={
+  ...o,items:cart.map(x=>({...x})),date:new Date().toISOString()
+ };
+ const old=JSON.parse(localStorage.getItem("bariisBunOrders")||"[]");
+ old.push(receipt);
+ localStorage.setItem("bariisBunOrders",JSON.stringify(old));
+ document.getElementById("message").innerHTML=
+ `✓ Dalabkaaga waa la diiwaangeliyey browser-kan. Wadarta: $${o.total}.`;
+ cart=[];
+ renderCart();
+ e.target.reset();
+});
+renderFilters();
+renderMenu();
+renderCart();
+</script>
+</body>
+</html>
